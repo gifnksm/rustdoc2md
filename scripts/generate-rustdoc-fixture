@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if [[ $# -gt 1 || ($# -eq 1 && ! $1 =~ ^[1-9][0-9]*$) ]]; then
+    echo "Usage: $0 [format-version]" >&2
+    exit 1
+fi
+
+requested_version="${1:-}"
+fixture_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../tests/fixtures" && pwd)"
+cd -- "${fixture_dir}/src"
+shopt -s nullglob
+sources=(*.rs)
+if [[ ${#sources[@]} -eq 0 ]]; then
+    printf 'No Rust fixture sources in %s/src\n' "${fixture_dir}" >&2
+    exit 1
+fi
+
+temp_dir="$(mktemp -d "${fixture_dir}/.generate-rustdoc-fixture.XXXXXX")"
+trap 'rm -rf -- "${temp_dir}"' EXIT
+raw_dir="${temp_dir}/raw"
+generated_dir="${temp_dir}/fixtures"
+mkdir -p -- "${raw_dir}" "${generated_dir}"
+
+generate_version() {
+    local format_version="$1" toolchain="$2"
+    if [[ -n ${requested_version} && ${requested_version} != "${format_version}" ]]; then
+        return
+    fi
+
+    local version_dir="${generated_dir}/v${format_version}"
+    mkdir -p -- "${version_dir}"
+
+    local source fixture_name
+    for source in "${sources[@]}"; do
+        fixture_name="${source%.rs}.json"
+        printf 'Generating v%s/%s with %s\n' "${format_version}" "${fixture_name}" "${toolchain}" >&2
+        rustdoc "+${toolchain}" --edition 2024 -Z unstable-options --output-format json \
+            -o "${raw_dir}" -- "${source}"
+
+        # Keep fixtures small while preserving the paths and external crates needed
+        # to look up indexed items and crate-root links. Strip host-specific library
+        # directories and target features to reduce diffs between environments.
+        jq -S --argjson expected_version "${format_version}" '
+            if .format_version != $expected_version then
+                error("expected rustdoc JSON format \($expected_version), got \(.format_version)")
+            else
+                .
+            end
+            | (.index | keys) + (.index[(.root | tostring)].links | map(tostring)) as $item_ids
+            | .paths |= with_entries(select(.key as $id | $item_ids | index($id)))
+            | [.paths[].crate_id | tostring] as $crate_ids
+            | .external_crates |= with_entries(select(.key as $id | $crate_ids | index($id)))
+            | .external_crates[].path |= (gsub("\\\\"; "/") | split("/") | last)
+            | .target.target_features = []
+        ' "${raw_dir}/${fixture_name}" >"${version_dir}/${fixture_name}"
+    done
+}
+
+# List supported format versions and the toolchains that emit them.
+generate_version 61 nightly-2026-12-24
+generate_version 62 nightly-2026-12-30
+
+if [[ -n ${requested_version} && ! -d ${generated_dir}/v${requested_version} ]]; then
+    printf 'No fixture toolchain configured for format version %s\n' "${requested_version}" >&2
+    exit 1
+fi
+
+for version_dir in "${generated_dir}"/v*/; do
+    version_dir="${version_dir%/}"
+    version_name="${version_dir##*/}"
+    destination="${fixture_dir}/${version_name}"
+    backup="${temp_dir}/${version_name}"
+    printf 'Replacing fixtures in %s\n' "${destination}" >&2
+
+    if [[ -e ${destination} || -L ${destination} ]]; then
+        mv -- "${destination}" "${backup}"
+    fi
+    if ! mv -- "${version_dir}" "${destination}"; then
+        if [[ -e ${backup} || -L ${backup} ]] && ! mv -- "${backup}" "${destination}"; then
+            trap - EXIT
+            printf 'Could not restore %s. Backup is at %s\n' "${destination}" "${backup}" >&2
+        fi
+        exit 1
+    fi
+done
