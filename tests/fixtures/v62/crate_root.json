@@ -1,0 +1,287 @@
+{
+  "crate_version": null,
+  "external_crates": {
+    "2": {
+      "html_root_url": "https://doc.rust-lang.org/nightly/",
+      "name": "core",
+      "path": "libcore-8e1a559b074c44e8.rmeta"
+    }
+  },
+  "format_version": 62,
+  "includes_private": false,
+  "index": {
+    "0": {
+      "attrs": [],
+      "const_stability": null,
+      "crate_id": 0,
+      "deprecation": null,
+      "docs": null,
+      "id": 0,
+      "inner": {
+        "use": {
+          "id": 1,
+          "is_glob": false,
+          "name": "IoError",
+          "source": "std::io::Error"
+        }
+      },
+      "links": {},
+      "name": null,
+      "span": {
+        "begin": [
+          3,
+          1
+        ],
+        "end": [
+          3,
+          35
+        ],
+        "filename": "crate_root.rs"
+      },
+      "stability": null,
+      "visibility": "public"
+    },
+    "2": {
+      "attrs": [],
+      "const_stability": null,
+      "crate_id": 0,
+      "deprecation": null,
+      "docs": null,
+      "id": 2,
+      "inner": {
+        "function": {
+          "default_unstable": null,
+          "generics": {
+            "params": [],
+            "where_predicates": []
+          },
+          "has_body": false,
+          "header": {
+            "abi": "Rust",
+            "is_async": false,
+            "is_const": false,
+            "is_unsafe": false
+          },
+          "sig": {
+            "inputs": [
+              [
+                "self",
+                {
+                  "borrowed_ref": {
+                    "is_mutable": false,
+                    "lifetime": null,
+                    "type": {
+                      "generic": "Self"
+                    }
+                  }
+                }
+              ]
+            ],
+            "is_c_variadic": false,
+            "output": null
+          }
+        }
+      },
+      "links": {},
+      "name": "declaration",
+      "span": {
+        "begin": [
+          5,
+          5
+        ],
+        "end": [
+          5,
+          27
+        ],
+        "filename": "crate_root.rs"
+      },
+      "stability": null,
+      "visibility": "default"
+    },
+    "3": {
+      "attrs": [],
+      "const_stability": null,
+      "crate_id": 0,
+      "deprecation": null,
+      "docs": null,
+      "id": 3,
+      "inner": {
+        "function": {
+          "default_unstable": null,
+          "generics": {
+            "params": [],
+            "where_predicates": []
+          },
+          "has_body": true,
+          "header": {
+            "abi": "Rust",
+            "is_async": false,
+            "is_const": false,
+            "is_unsafe": false
+          },
+          "sig": {
+            "inputs": [
+              [
+                "self",
+                {
+                  "borrowed_ref": {
+                    "is_mutable": false,
+                    "lifetime": null,
+                    "type": {
+                      "generic": "Self"
+                    }
+                  }
+                }
+              ]
+            ],
+            "is_c_variadic": false,
+            "output": null
+          }
+        }
+      },
+      "links": {},
+      "name": "definition",
+      "span": {
+        "begin": [
+          6,
+          5
+        ],
+        "end": [
+          6,
+          28
+        ],
+        "filename": "crate_root.rs"
+      },
+      "stability": null,
+      "visibility": "default"
+    },
+    "4": {
+      "attrs": [],
+      "const_stability": null,
+      "crate_id": 0,
+      "deprecation": null,
+      "docs": null,
+      "id": 4,
+      "inner": {
+        "trait": {
+          "bounds": [],
+          "generics": {
+            "params": [],
+            "where_predicates": []
+          },
+          "implementations": [],
+          "is_auto": false,
+          "is_dyn_compatible": true,
+          "is_unsafe": false,
+          "items": [
+            2,
+            3
+          ]
+        }
+      },
+      "links": {},
+      "name": "Example",
+      "span": {
+        "begin": [
+          4,
+          1
+        ],
+        "end": [
+          7,
+          2
+        ],
+        "filename": "crate_root.rs"
+      },
+      "stability": null,
+      "visibility": "public"
+    },
+    "5": {
+      "attrs": [],
+      "const_stability": null,
+      "crate_id": 0,
+      "deprecation": null,
+      "docs": "Links to [`Example`], [`Example::declaration`], [`Example::definition`], and\n[`IoError`].",
+      "id": 5,
+      "inner": {
+        "module": {
+          "is_crate": true,
+          "is_stripped": false,
+          "items": [
+            0,
+            4
+          ]
+        }
+      },
+      "links": {
+        "`Example::declaration`": 2,
+        "`Example::definition`": 3,
+        "`Example`": 4,
+        "`IoError`": 1
+      },
+      "name": "crate_root",
+      "span": {
+        "begin": [
+          1,
+          1
+        ],
+        "end": [
+          7,
+          2
+        ],
+        "filename": "crate_root.rs"
+      },
+      "stability": null,
+      "visibility": "public"
+    }
+  },
+  "paths": {
+    "1": {
+      "crate_id": 2,
+      "kind": "struct",
+      "path": [
+        "core",
+        "io",
+        "error",
+        "Error"
+      ]
+    },
+    "2": {
+      "crate_id": 0,
+      "kind": "function",
+      "path": [
+        "crate_root",
+        "Example",
+        "declaration"
+      ]
+    },
+    "3": {
+      "crate_id": 0,
+      "kind": "function",
+      "path": [
+        "crate_root",
+        "Example",
+        "definition"
+      ]
+    },
+    "4": {
+      "crate_id": 0,
+      "kind": "trait",
+      "path": [
+        "crate_root",
+        "Example"
+      ]
+    },
+    "5": {
+      "crate_id": 0,
+      "kind": "module",
+      "path": [
+        "crate_root"
+      ]
+    }
+  },
+  "root": 5,
+  "target": {
+    "target_features": [],
+    "triple": "x86_64-unknown-linux-gnu"
+  }
+}
