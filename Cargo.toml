@@ -2,7 +2,7 @@
 name = "rustdoc2md"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.94.0"
+rust-version = "1.94"
 description = "Extract and transform Markdown documentation from rustdoc JSON."
 repository = "https://github.com/gifnksm/rustdoc2md"
 license = "MIT OR Apache-2.0"
